@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "eamodio.gitlens",
+    "EditorConfig.EditorConfig",
+    "mhutchie.git-graph",
+    "yzhang.markdown-all-in-one",
+    "foxundermoon.shell-format",
+    "timonwong.shellcheck",
+    "samuelcolvin.jinjahtml",
+    "streetsidesoftware.code-spell-checker"
+  ],
+  "unwantedRecommendations": []
+}

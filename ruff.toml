@@ -1,0 +1,11 @@
+extend = "ruff_defaults.toml"
+# you can change this file, you should NOT remove the extend directive
+extend-exclude = [
+    "toolbox/scripts/python/*.py",
+    "templates/**/*.*",
+]
+[lint]
+
+ignore = [
+
+]

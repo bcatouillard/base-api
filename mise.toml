@@ -1,0 +1,11 @@
+[tools]
+editorconfig-checker = "latest"
+"pipx:pre-commit" = { version = "latest", uvx_args = "--with pre-commit-uv" }
+"pipx:taplo" = "latest"
+shellcheck = "latest"
+shfmt = "latest"
+uv = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = [
+]

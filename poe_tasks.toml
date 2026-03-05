@@ -1,0 +1,29 @@
+[tasks]
+"dev" = "uv run fastapi dev src/app.py --reload"
+"lint:all" = [
+    "ruff:lint",
+    "ruff:fmt:check",
+    "pylint",
+    "pyright",
+]
+pylint = [
+    "pylint:run",
+]
+"pylint:run" = "pylint tests"
+pyright = [
+    "pyright:run",
+]
+"pyright:run" = "pyright tests"
+pytest = "pytest"
+"pytest:cov" = "pytest --cov src --cov-report=xml --cov-report=term-missing --cov-branch"
+"pytest:debug" = "pytest -vv -s"
+"ruff:fmt:check" = "ruff format --check --config ruff.toml"
+"ruff:fmt:run" = "ruff format --config ruff.toml"
+"ruff:lint" = "ruff check --config ruff.toml"
+style = [
+    "ruff:fmt:run",
+]
+test = "pytest"
+"test:cov" = [
+    "pytest:cov",
+]

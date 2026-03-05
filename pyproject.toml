@@ -1,0 +1,191 @@
+[tool.semantic_release]
+upload_to_pypi = false
+upload_to_release = false
+version_toml = [
+    "pyproject.toml:project.version",
+]
+
+[tool.semantic_release.changelog]
+changelog_file = "CHANGELOG.md"
+environment = { keep_trailing_newline = true }
+exclude_commit_patterns = [
+]
+template_dir = "template"
+
+[tool.semantic_release.commit_parser_options]
+allowed_tags = [
+    "major",
+    "feat",
+    "fix",
+    "chore",
+    ":nut_and_bolt:",
+    ":sparkles:",
+]
+major_tags = [
+    "major",
+]
+minor_tags = [
+    "feat",
+    ":sparkles:",
+]
+patch_tags = [
+    "fix",
+    ":nut_and_bolt:",
+]
+
+[project]
+dependencies = [
+    "alembic>=1.18.4",
+    "fastapi-versionizer>=4.0.2",
+    "fastapi[standard]>=0.135.1",
+    "loguru>=0.7.3",
+    "psycopg[binary]>=3.3.3",
+    "pydantic-extra-types>=2.11.0",
+    "pydantic-settings>=2.13.1",
+    "sqlmodel>=0.0.37",
+]
+description = "Add your description here"
+name = "base-api"
+readme = "README.md"
+requires-python = ">=3.12"
+version = "0.1.0"
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.42.1",
+    "pylint>=4.0.5",
+    "pyright>=1.1.408",
+    "pytest-cov>=7.0.0",
+    "pytest-mock>=3.15.1",
+    "ruff>=0.15.4",
+    "taplo>=0.9.3",
+]
+
+[tool.uv]
+default-groups = "all"
+
+[tool.uv.build-backend]
+module-name = [
+    "src",
+]
+module-root = ""
+namespace = true
+
+[build-system]
+build-backend = "uv_build"
+requires = [
+    "uv_build<0.11",
+]
+
+[tool.coverage.run]
+branch = true
+parallel = true
+source = [
+    "src",
+]
+
+[tool.pytest]
+addopts = [
+    "--import-mode=importlib",
+    "-ra",
+    "--ignore=tests/pynetbox_tests_utils.py",
+    "--cov-report=xml",
+]
+filterwarnings = [
+    # logdecorator module have deprecation warning
+    # "ignore:The default value of the `reraise` parameter will be changed to `True` in the future.*:DeprecationWarning"
+]
+markers = [
+]
+norecursedirs = [
+    ".git",
+    ".tox",
+    "*.egg*",
+    "old",
+    "docs",
+    "dist",
+    "build",
+]
+pythonpath = [
+    "src",
+]
+strict = true
+
+[tool.ruff]
+
+line-length = 119
+select = [
+    "E",
+    "F",
+    "B",
+    "W",
+    "N",
+    "C90",
+    "I",
+    "D",
+    #"UP",  Temp deactivate
+    "YTT",
+    "S",
+    "A",
+    "COM",
+    "C4",
+    "DTZ",
+    "G",
+    "PTH",
+    "ERA",
+    "PLE",
+    "PLR",
+    "PLW",
+    "RSE",
+    "SLF",
+    "RUF",
+]
+
+# D107: Missing docstring in __init__
+# D203: 1 blank line required before class docstring
+# D211: No blank lines allowed before class docstring
+# D213: Multi-line docstring summary should start at the second line
+# B008: Do not perform function call {name} in argument defaults
+# G004: Logging statement uses f-string
+# COM812: Trailing comma missing
+
+ignore = [
+    "D107",
+    "D203",
+    "D211",
+    "D213",
+    "B008",
+    "G004",
+    "COM812",
+    "A002",
+]
+
+[tool.ruff.per-file-ignores]
+"*/tests/*" = [
+    "S101",
+]
+"tests/*" = [
+    "S101",
+]
+
+[tool.ruff.pydocstyle]
+# Use Google-style docstrings.
+convention = "google"
+
+[tool.ruff.isort]
+known-first-party = [
+    "damstring",
+]
+
+[tool.pyright]
+reportMissingTypeArgument = true # Report generic classes used without type arguments
+strictListInference = true       # Use union types when inferring types of lists elements, instead of Any
+typeCheckingMode = "basic"
+
+[tool.vulture]
+ignore_decorators = [
+    "@app.command",
+]
+paths = [
+    "src",
+]

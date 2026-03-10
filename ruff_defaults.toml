@@ -14,6 +14,7 @@ ignore = [
     "COM812", # COM812: Trailing comma missing
     "FBT",    # All flake8-boolean-trap rules,
     "ISC001", # The following rule may cause conflicts when used with the formatter
+    "INP001", # No __init__ as we're using namespace
 ]
 
 per-file-ignores."**/tests/*" = [

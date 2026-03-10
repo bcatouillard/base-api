@@ -9,8 +9,7 @@ from fastapi.responses import JSONResponse
 from .exceptions import ApiError
 
 
-# TODO in the future we should manage error properly with proper exceptions
-async def fallback_exception_handler(_r: Request, _e: Exception):
+async def fallback_exception_handler(_r: Request, _e: Exception) -> JSONResponse:
     """Permits to catch all Exception in last resort to avoid to leak data to clients.
 
     It also permit to answer client JSONResponse in any case.
@@ -33,7 +32,7 @@ async def fallback_exception_handler(_r: Request, _e: Exception):
     )
 
 
-async def http_exception_handler(_: Request, e: HTTPException):
+async def http_exception_handler(_: Request, e: HTTPException) -> JSONResponse:
     """Handles HTTP exceptions to comply with the API.
 
     Returns:
@@ -48,7 +47,7 @@ async def http_exception_handler(_: Request, e: HTTPException):
     )
 
 
-async def validation_exception_handler(_, e: RequestValidationError):
+async def validation_exception_handler(_: Request, e: RequestValidationError) -> JSONResponse:
     """Handles validation exceptions to comply with the API."""
     return JSONResponse(
         status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,

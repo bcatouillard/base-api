@@ -10,7 +10,7 @@ class SingletonMeta(type):
     _instances: dict[type, Any] = {}  # noqa: RUF012
     _lock: Lock = Lock()
 
-    def __call__(cls, *args, **kwargs):
+    def __call__(cls, *args: tuple[Any], **kwargs: dict[str, Any]):  # noqa: ANN204
         """Call method."""
         with cls._lock:
             if cls not in cls._instances:

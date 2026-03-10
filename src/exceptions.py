@@ -13,7 +13,7 @@ class _BaseError(BaseModel):
     """
 
     error: str
-    error_description: str  # type: ignore
+    error_description: str
 
 
 class ApiError(Exception):
@@ -27,7 +27,7 @@ class ApiError(Exception):
         __doc__="Base class for all exceptions raised by calling API methods.",
     )
 
-    def __init__(self, description: str | None = None):
+    def __init__(self, description: str | None = None) -> None:
         """Instantiate the base custom HTTP error."""
         if description:
             self.description = description
@@ -35,7 +35,7 @@ class ApiError(Exception):
             self.description = HTTPStatus(self.status_code).phrase
 
     @classmethod
-    def response(cls):
+    def response(cls) -> dict[int, dict[str, type[_BaseError]]]:
         """Returns the response model for the exception."""
         return {cls.status_code: {"model": cls.model}}
 

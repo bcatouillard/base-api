@@ -1,6 +1,8 @@
 """Boostrap app."""
 
 import contextlib
+from collections.abc import AsyncGenerator
+from typing import Any
 
 import fastapi_versionizer
 from fastapi import FastAPI, HTTPException
@@ -8,20 +10,19 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import RedirectResponse
 from loguru import logger
 
-
 from src.exceptions_handler import (
     fallback_exception_handler,
     http_exception_handler,
     validation_exception_handler,
 )
 from src.middlewares.request_logger_middleware import RequestLoggerMiddleware
+from src.shared.logger.logger import setup_logger
 from src.shared.router import router as global_router
 from src.shared.settings import Settings
-from src.shared.logger.logger import setup_logger
 
 
 @contextlib.asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(_: FastAPI) -> AsyncGenerator[None, Any]:
     """Permits to manage setup and teardown of the FastAPI instance."""
     try:
         # Setup logger
@@ -31,8 +32,8 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.error("Logger Initialization Failed", e)
         raise
-
     yield
+
 
 def bootstrap() -> FastAPI:
     """Helper function that bootstrap FastAPI App."""
@@ -51,7 +52,7 @@ def bootstrap() -> FastAPI:
             RequestValidationError: validation_exception_handler,
             HTTPException: http_exception_handler,
             Exception: fallback_exception_handler,
-        }, # pyright: ignore[reportArgumentType]
+        },  # pyright: ignore[reportArgumentType]
         lifespan=lifespan,
         terms_of_service="All rights reserved",
         contact={},
@@ -77,21 +78,21 @@ def bootstrap() -> FastAPI:
 
     @app.get("/", include_in_schema=False)
     @app.get("/docs", include_in_schema=False)
-    async def docs_redirect():
+    async def docs_redirect():  # noqa: ANN202
         """Redirects to docs."""
         return RedirectResponse(url=f"/v{major_api_versions[-1]}/docs")
 
     @app.get("/redoc", include_in_schema=False)
-    async def redoc_redirect():
+    async def redoc_redirect():  # noqa: ANN202
         """Redirects to docs."""
         return RedirectResponse(url=f"/v{major_api_versions[-1]}/redoc")
 
     @app.get("/openapi.json", include_in_schema=False)
-    async def openapi_redirect():
+    async def openapi_redirect():  # noqa: ANN202
         """Redirects to docs."""
         return RedirectResponse(url=f"/v{major_api_versions[-1]}/openapi.json")
 
     return app
 
 
-app = bootstrap()  # pragma: no cover
+app = bootstrap()

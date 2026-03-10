@@ -11,8 +11,8 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from ..settings import Settings
-from ..utils.singleton import SingletonMeta
+from src.shared.settings import Settings
+from src.shared.utils.singleton import SingletonMeta
 
 
 class AsyncDbEngine(metaclass=SingletonMeta):

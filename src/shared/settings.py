@@ -1,6 +1,6 @@
 """Settings Module."""
 
-from enum import Enum
+from enum import StrEnum
 from functools import lru_cache
 from typing import Self
 
@@ -8,7 +8,7 @@ from pydantic import PostgresDsn, computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Environment(str, Enum):
+class Environment(StrEnum):
     """ENUM Environments."""
 
     DEVELOPMENT = "development"
@@ -18,7 +18,7 @@ class Environment(str, Enum):
     TEST = "test"
 
 
-class LogLevel(str, Enum):
+class LogLevel(StrEnum):
     """ENUM LogLevel."""
 
     DEBUG = "DEBUG"
@@ -34,7 +34,6 @@ class EnvironmentSettings(BaseSettings):
     ENVIRONMENT: Environment = Environment.PRODUCTION
     LOG_LEVEL: LogLevel = LogLevel.ERROR
     DEBUG: bool = False
-
 
 
 class DatabaseSettings(BaseSettings):
@@ -77,4 +76,4 @@ class Settings(
     @lru_cache
     def get(cls) -> Self:
         """Get settings."""
-        return cls()  # type: ignore
+        return cls()

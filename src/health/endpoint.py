@@ -4,7 +4,8 @@ import logging
 
 from fastapi import APIRouter
 
-from ..shared.database.health import DbHealth
+from src.shared.database.health import DbHealth
+
 from .exceptions import HealthCheckException
 from .schemas import HealthCheckResponse, PingResponse
 
@@ -32,7 +33,6 @@ router = APIRouter(
 
 @router.get(
     "/ping",
-    response_model=PingResponse,
     summary="Global API ping",
     operation_id="get_ping",
 )
@@ -49,7 +49,6 @@ async def ping() -> PingResponse:
 
 @router.get(
     "/health",
-    response_model=HealthCheckResponse,
     summary="Global API Health Check",
     operation_id="get_health_status",
 )
@@ -66,7 +65,6 @@ async def health_status() -> HealthCheckResponse:
 
 @router.get(
     "/health/ready",
-    response_model=HealthCheckResponse,
     summary="Readiness API Health Check for Kubernetes Probe",
     operation_id="get_health_readiness",
 )
@@ -95,7 +93,6 @@ async def readiness_health_status(
 
 @router.get(
     "/health/live",
-    response_model=HealthCheckResponse,
     summary="Liveness API Health Check for Kubernetes Probe",
     operation_id="get_health_liveness",
 )

@@ -3,11 +3,12 @@
 import logging
 import os
 import sys
+from typing import Any
 
 from loguru import logger
 
 
-def setup_logger(debug_mode: bool = False):  # noqa: C901
+def setup_logger(debug_mode: bool = False) -> Any:  # noqa: ANN401
     """Configure Loguru logger.
 
     Args:
@@ -17,7 +18,7 @@ def setup_logger(debug_mode: bool = False):  # noqa: C901
     for handler in logging.root.handlers[:]:
         logging.root.removeHandler(handler)
 
-    def format_callable(record):
+    def format_callable(record: dict[str, str]) -> str:
         format_separator = " | "
         format_fields = {
             "time": "<green>{time:YYYY-MM-DD HH:mm:SS.SSS zz}</green>",
@@ -52,7 +53,7 @@ def setup_logger(debug_mode: bool = False):  # noqa: C901
 
     # Intercept standard logging
     class InterceptHandler(logging.Handler):
-        def emit(self, record):
+        def emit(self, record: logging.LogRecord) -> None:
             try:
                 level = logger.level(record.levelname).name
             except ValueError:
